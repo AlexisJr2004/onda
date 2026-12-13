@@ -184,15 +184,13 @@ main > .seccion { content-visibility: auto; contain-intrinsic-size: auto 1100px;
 @keyframes latidoPunto { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--azul) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
 .acciones .boton-cristal { height: 56px; padding: 0 20px 0 26px; }
-.garantias { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 14px; color: var(--texto-2); }
-.garantias li { display: inline-flex; align-items: center; gap: 7px; }
-.garantias svg { width: 15px; height: 15px; color: #34C759; }
-
-.cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 580px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--separador); }
-.cifra { padding: 0 18px; border-left: 1px solid var(--separador); }
-.cifra:first-child { padding-left: 0; border-left: 0; }
-.cifra b { display: block; font-size: clamp(30px, 2.5vw, 38px); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.cifra span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.3; color: var(--texto-2); text-wrap: balance; }
+.datos-clave { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 38px; max-width: 480px; }
+.dato { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 14px 16px; border-radius: 22px; transition: transform .45s var(--rebote); }
+.dato:hover { transform: translateY(-3px); }
+.dato .icono-cuadro { grid-row: span 2; }
+.dato b { font-size: 16.5px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.dato b small { font-size: 11px; vertical-align: super; color: var(--texto-2); margin-left: 1px; }
+.dato > span:last-child { font-size: 13px; line-height: 1.3; color: var(--texto-2); }
 
 /* Entrada de la portada al terminar la apertura */
 .entra { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(8px); }
@@ -716,8 +714,7 @@ mark { background: color-mix(in srgb, var(--azul) 22%, transparent); color: inhe
   .heroe { grid-template-columns: 1fr; text-align: center; }
   .izquierda { max-width: 640px; margin: 0 auto; display: grid; justify-items: center; }
   .acciones { justify-content: center; }
-  .garantias { justify-content: center; }
-  .cifras { width: 100%; margin-left: auto; margin-right: auto; }
+  .datos-clave { margin-left: auto; margin-right: auto; text-align: left; }
   .escena { height: clamp(30rem, 80vw, 42rem); }
   .heroe-entradilla { margin-left: auto; margin-right: auto; }
   .anotacion, .escena .anotacion, .lineas, .punto-anotado { display: none; }
@@ -759,10 +756,11 @@ mark { background: color-mix(in srgb, var(--azul) 22%, transparent); color: inhe
   .titulo-grande { margin-top: 22px; }
   .acciones { flex-direction: column; align-items: stretch; gap: 12px; width: 100%; max-width: 340px; }
   .acciones > a { justify-content: center; }
-  .garantias { gap: 6px 16px; font-size: 13.5px; }
-  .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; margin-top: 34px; padding-top: 24px; }
-  .cifra:nth-child(3) { padding-left: 0; border-left: 0; }
-  .cifra b { font-size: 32px; }
+  .datos-clave { gap: 10px; margin-top: 30px; }
+  .dato { grid-template-columns: 1fr; row-gap: 3px; padding: 14px; }
+  .dato .icono-cuadro { grid-row: auto; margin-bottom: 8px; }
+  .dato b { font-size: 15.5px; }
+  .dato > span:last-child { font-size: 12.5px; }
   .escena { height: 29rem; }
   .telefono-3d { width: 13.5rem; }
   .tarjeta { grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); column-gap: 18px; padding: 24px 20px 22px; }

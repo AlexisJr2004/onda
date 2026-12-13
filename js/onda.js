@@ -311,7 +311,6 @@
     const paso = (t) => { const k = easeOut(clamp((t - t0) / dur)); e.target.textContent = Math.round(fin * k).toLocaleString('es'); if (k < 1) requestAnimationFrame(paso); };
     requestAnimationFrame(paso);
   }), { threshold: .6 });
-  if (window.NOVEDADES) $('#cifraNovedades').dataset.contar = NOVEDADES.items.length;
   $$('[data-contar]').forEach((el) => contar.observe(el));
 
   /* ===================== Ruleta: 24 portadas sobre una rueda ===================== */

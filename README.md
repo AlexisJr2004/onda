@@ -26,8 +26,7 @@ Abre `index.html` con el navegador. Para verla tal como se publica, sírvela des
 2. **Portada:**
    - encabezado con menú de cristal y botón de tema;
    - aviso «Nuevo» que lleva a Lo nuevo, «Tu música. Tu lugar.» y dos botones (Descargar gratis y Ver lo nuevo);
-   - garantías (gratis, sin anuncios ni cuentas, Android 8.0 o posterior);
-   - cifras que cuentan al aparecer: novedades (sale del total real de la lista), iconos, tipografías y bits sin pérdida;
+   - datos clave en cuatro tarjetas de cristal: Android 8+, Hi-Res, 0 anuncios y 80 MB;
    - el teléfono sobre un halo de color, con cuatro puntos anotados (Replay, Ruleta musical, Tu estación y Escuchadas hace poco);
    - tarjeta de letras y privacidad, ecualizador con el principio de Onda, y sello que lleva a la descarga.
 3. **01 · Lo nuevo:** lo más importante de 2.93:

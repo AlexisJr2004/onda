@@ -53,6 +53,7 @@
     <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.6V5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v8A1.5 1.5 0 0 0 6 14.5h.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.8" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/></symbol>
     <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.3 15.3 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20.6s-8.6-5.2-8.6-11.3A4.9 4.9 0 0 1 12 6.1a4.9 4.9 0 0 1 8.6 3.2c0 6.1-8.6 11.3-8.6 11.3z" fill="currentColor"/></symbol>
@@ -75,8 +76,6 @@
   <!-- ===================== PORTADA ===================== -->
   <section id="inicio" class="lienzo">
     <div class="portada-luz" aria-hidden="true"><span class="capa a"></span><span class="capa b"></span></div>
-    <div class="puntos p1" aria-hidden="true"></div>
-    <div class="puntos p2" aria-hidden="true"></div>
 
     <div class="lienzo-interior">
       <!-- Encabezado -->
@@ -108,50 +107,49 @@
       <!-- Héroe -->
       <div class="heroe">
         <div class="izquierda">
-          <span class="pastilla cristal entra" style="--i:1"><span class="punto-vivo"></span>Nuevo · Onda 2.93 para Android</span>
+          <a href="#nuevo" class="pastilla cristal entra" style="--i:1"><span class="pastilla-chip">Nuevo</span><span>Onda 2.93 · Ahora todo es de cristal</span><svg class="pastilla-flecha"><use href="#i-flecha"/></svg></a>
           <h1 class="titulo-grande entra" style="--i:2"><span class="linea">Tu música.</span><span class="linea degradado-texto">Tu lugar.</span></h1>
-          <p class="entradilla heroe-entradilla entra" style="--i:3">El reproductor para la música de tu teléfono, hecho de cristal. Replay, sonido sin pérdida, veinte iconos y nueve tipografías para hacerlo tuyo.</p>
+          <p class="entradilla heroe-entradilla entra" style="--i:3">El reproductor de cristal para la música que guardas en tu teléfono. Con Replay, sonido sin pérdida, veinte iconos y nueve tipografías para hacerlo tuyo.</p>
 
           <div class="acciones entra" style="--i:4">
             <a class="boton-primario rebota" href="#descargar"><svg><use href="#i-bajar"/></svg>Descargar gratis</a>
-            <a href="#nuevo" class="flecha-redonda">
-              <span class="circulo-flecha"><svg><use href="#i-largo"/></svg></span>
-              <span><b>Descubre lo nuevo</b><small>Cristal, Replay e iconos</small></span>
-            </a>
+            <a class="boton-cristal cristal rebota" href="#nuevo">Ver lo nuevo<svg><use href="#i-flecha"/></svg></a>
           </div>
+          <ul class="garantias entra" style="--i:5" aria-label="Condiciones">
+            <li><svg><use href="#i-ok"/></svg>Gratis</li>
+            <li><svg><use href="#i-ok"/></svg>Sin anuncios ni cuentas</li>
+            <li><svg><use href="#i-ok"/></svg>Android 8.0 o posterior</li>
+          </ul>
 
-          <!-- Datos clave -->
-          <div class="datos-clave entra" style="--i:5">
-            <div class="dato cristal"><span class="icono-cuadro azul"><svg><use href="#i-telefono"/></svg></span><b>Android 8<small>+</small></b><span>Desde Oreo en adelante</span></div>
-            <div class="dato cristal"><span class="icono-cuadro morado"><svg><use href="#i-ondas"/></svg></span><b>Hi-Res</b><span>Lossless hasta 24 bits</span></div>
-            <div class="dato cristal"><span class="icono-cuadro verde"><svg><use href="#i-candado"/></svg></span><b>0 anuncios</b><span>Sin cuentas ni rastreo</span></div>
-            <div class="dato cristal"><span class="icono-cuadro naranja"><svg><use href="#i-bajar"/></svg></span><b>80 MB</b><span>Versión 2.93 · APK</span></div>
+          <!-- Cifras -->
+          <div class="cifras entra" style="--i:6">
+            <div class="cifra"><b id="cifraNovedades" data-contar="217">0</b><span>novedades</span></div>
+            <div class="cifra"><b data-contar="20">0</b><span>iconos</span></div>
+            <div class="cifra"><b data-contar="9">0</b><span>tipografías</span></div>
+            <div class="cifra"><b data-contar="24">0</b><span>bits sin pérdida</span></div>
           </div>
         </div>
 
         <!-- El teléfono en movimiento -->
         <div class="escena entra" style="--i:3" id="escena">
-          <div class="foco" aria-hidden="true"></div>
+          <div class="halo" aria-hidden="true"></div>
+          <div class="orbitas" aria-hidden="true"><i></i><i></i></div>
           <div class="telefono-3d" id="telefono3d">
             <div class="telefono"><div class="pantalla">
               <img src="img/pantallas/inicio.jpg" alt="Inicio de Onda: Replay, tu estación, la ruleta musical y lo escuchado hace poco" class="captura" width="720" height="1547">
               <span class="punto-anotado" data-punto="i1" style="left:26%;top:24%"></span>
               <span class="punto-anotado" data-punto="i2" style="left:20%;top:57%"></span>
-              <span class="punto-anotado" data-punto="i3" style="left:35%;top:93%"></span>
-              <span class="punto-anotado" data-punto="d1" style="left:89%;top:3.5%"></span>
-              <span class="punto-anotado" data-punto="d2" style="left:75%;top:24%"></span>
-              <span class="punto-anotado" data-punto="d3" style="left:62%;top:72%"></span>
+              <span class="punto-anotado" data-punto="d1" style="left:75%;top:24%"></span>
+              <span class="punto-anotado" data-punto="d2" style="left:62%;top:72%"></span>
             </div></div>
           </div>
           <div class="sombra-suelo" aria-hidden="true"></div>
 
           <svg class="lineas" id="lineas" aria-hidden="true"></svg>
-          <div class="anotacion cristal izq" data-para="i1"><b>Replay</b><small>Tu año en historias</small></div>
-          <div class="anotacion cristal izq" data-para="i2"><b>Ruleta musical</b><small>Gira y Onda elige por ti</small></div>
-          <div class="anotacion cristal izq" data-para="i3"><b>Barra de cristal</b><small>Se pliega al bajar</small></div>
-          <div class="anotacion cristal der" data-para="d1"><b>Configuración</b><small>Todo a tu manera</small></div>
-          <div class="anotacion cristal der" data-para="d2"><b>Tu estación</b><small>100 canciones hechas para ti</small></div>
-          <div class="anotacion cristal der" data-para="d3"><b>Escuchadas hace poco</b><small>En tarjetas grandes</small></div>
+          <div class="anotacion cristal izq" data-para="i1"><span class="icono-cuadro naranja"><svg><use href="#i-chispa"/></svg></span><b>Replay</b><small>Tu año en historias</small></div>
+          <div class="anotacion cristal izq" data-para="i2"><span class="icono-cuadro morado"><svg><use href="#i-play"/></svg></span><b>Ruleta musical</b><small>Gira y Onda elige</small></div>
+          <div class="anotacion cristal der" data-para="d1"><span class="icono-cuadro rosa"><svg><use href="#i-ondas"/></svg></span><b>Tu estación</b><small>100 canciones para ti</small></div>
+          <div class="anotacion cristal der" data-para="d2"><span class="icono-cuadro azul"><svg><use href="#i-hora"/></svg></span><b>Escuchadas hace poco</b><small>En tarjetas grandes</small></div>
         </div>
       </div>
 
@@ -555,6 +553,7 @@
           <button type="button" class="cristal boton-redondo" data-paso="-1" aria-label="Pantalla anterior"><svg><use href="#i-atras"/></svg></button>
           <div class="carrusel-puntos" id="carruselPuntos" role="tablist" aria-label="Elegir pantalla"></div>
           <button type="button" class="cristal boton-redondo" data-paso="1" aria-label="Pantalla siguiente"><svg><use href="#i-flecha"/></svg></button>
+          <button type="button" class="cristal boton-redondo chico carrusel-pausa" id="carruselPausa" aria-pressed="false" aria-label="Pausar el paso automático"><svg class="i-pausa"><use href="#i-pausa"/></svg><svg class="i-seguir"><use href="#i-play"/></svg></button>
         </div>
       </div>
     </section>

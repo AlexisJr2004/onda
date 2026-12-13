@@ -25,9 +25,10 @@ Abre `index.html` con el navegador. Para verla tal como se publica, sírvela des
 1. **Apertura:** la animación de la app (detalles abajo).
 2. **Portada:**
    - encabezado con menú de cristal y botón de tema;
-   - «Tu música. Tu lugar.»;
-   - datos clave;
-   - el teléfono con seis puntos anotados;
+   - aviso «Nuevo» que lleva a Lo nuevo, «Tu música. Tu lugar.» y dos botones (Descargar gratis y Ver lo nuevo);
+   - garantías (gratis, sin anuncios ni cuentas, Android 8.0 o posterior);
+   - cifras que cuentan al aparecer: novedades (sale del total real de la lista), iconos, tipografías y bits sin pérdida;
+   - el teléfono sobre un halo de color, con cuatro puntos anotados (Replay, Ruleta musical, Tu estación y Escuchadas hace poco);
    - tarjeta de letras y privacidad, ecualizador con el principio de Onda, y sello que lleva a la descarga.
 3. **01 · Lo nuevo:** lo más importante de 2.93:
    - las escenas y el Nivel de Liquid Glass, interactivos;
@@ -47,6 +48,9 @@ Abre `index.html` con el navegador. Para verla tal como se publica, sírvela des
 5. **Todas las novedades:** las de Configuración → Novedades (217), agrupadas por tema, con buscador y filtros. Las del reloj Wear OS no se incluyen.
 6. **02 · Producto:** funciones y especificaciones.
 7. **03 · Diseño:** carrusel de capturas en su marco de teléfono. La del centro se ve recta; al tocarla se abre una ventana con sus puntos explicados.
+   - No tiene fin: lleva copias a cada lado y, al detenerse en una, salta sin que se note a la original.
+   - Pasa solo a la siguiente cada 5 segundos; el punto activo se va llenando mientras tanto.
+   - Se detiene con el ratón encima, al tocarlo o usarlo con teclado, con la ventana abierta o fuera de pantalla. El botón de pausa lo para del todo; con «reducir movimiento» empieza en pausa.
 8. **04 · Privacidad.**
 9. **Descargar:** botón, pasos y pie.
 

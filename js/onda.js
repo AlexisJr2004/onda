@@ -311,6 +311,7 @@
     const paso = (t) => { const k = easeOut(clamp((t - t0) / dur)); e.target.textContent = Math.round(fin * k).toLocaleString('es'); if (k < 1) requestAnimationFrame(paso); };
     requestAnimationFrame(paso);
   }), { threshold: .6 });
+  if (window.NOVEDADES) $('#cifraNovedades').dataset.contar = NOVEDADES.items.length;
   $$('[data-contar]').forEach((el) => contar.observe(el));
 
   /* ===================== Ruleta: 24 portadas sobre una rueda ===================== */
@@ -543,43 +544,97 @@
    * Tocar la del centro abre su ventana; tocar otra la trae al centro.
    * ===================================================================== */
   const carrusel = $('#carrusel'), pistaC = $('#carruselPista'), elementos = $$('.carrusel-item', pistaC), puntosC = $('#carruselPuntos');
+  const N = elementos.length, C = Math.min(5, N), ESPERA = 5000, modalC = $('#modal'), botonPausa = $('#carruselPausa');
+  // Sin fin: unas copias a cada lado; al terminar de moverse, salta sin que se note a la pantalla original.
+  const copia = (el) => { const c = el.cloneNode(true); c.classList.add('copia'); c.setAttribute('aria-hidden', 'true'); $('.carrusel-boton', c).tabIndex = -1; return c; };
+  elementos.slice(N - C).forEach((el) => pistaC.insertBefore(copia(el), elementos[0]));
+  elementos.slice(0, C).forEach((el) => pistaC.appendChild(copia(el)));
+  const todos = $$('.carrusel-item', pistaC), real = (k) => (((k - C) % N) + N) % N;
   puntosC.innerHTML = elementos.map((el) => `<button type="button" role="tab" aria-selected="false" aria-label="${esc(el.dataset.titulo)}"></button>`).join('');
   const puntosCarrusel = $$('button', puntosC);
-  let centro = -1, idC = 0;
+  let centro = -1, actual = -1, idC = 0, tiron = null, tocandoC = false;
+  let restante = ESPERA, desde = 0, reloj = 0, enVistaC = false, encima = false, dentroC = false, pausadoC = quieto;
+  const dPrev = [], aPrev = [];
   function pintarCarrusel() {
     idC = 0;
-    const r = pistaC.getBoundingClientRect(), mitad = r.left + r.width / 2;
+    const r = pistaC.getBoundingClientRect(), mitad = r.left + r.width / 2, cajas = todos.map((el) => el.getBoundingClientRect());
     let mejor = 0, dmin = Infinity;
-    elementos.forEach((el, i) => {
-      const b = el.getBoundingClientRect();
+    cajas.forEach((b, i) => {
       const d = (b.left + b.width / 2 - mitad) / (b.width || 1);
-      el.style.setProperty('--d', Math.max(-2, Math.min(2, d)).toFixed(3));
-      el.style.setProperty('--a', Math.min(1, Math.abs(d)).toFixed(3));
+      const dd = Math.max(-2, Math.min(2, d)).toFixed(3), aa = Math.min(1, Math.abs(d)).toFixed(3);
+      if (dd !== dPrev[i]) { todos[i].style.setProperty('--d', dd); dPrev[i] = dd; }
+      if (aa !== aPrev[i]) { todos[i].style.setProperty('--a', aa); aPrev[i] = aa; }
       if (Math.abs(d) < dmin) { dmin = Math.abs(d); mejor = i; }
     });
-    if (mejor !== centro) {
-      centro = mejor;
-      puntosCarrusel.forEach((p, i) => p.setAttribute('aria-selected', String(i === centro)));
-      elementos.forEach((el, i) => el.classList.toggle('centro', i === centro));
-    }
+    if (mejor === centro) return;
+    centro = mejor;
+    todos.forEach((el, i) => el.classList.toggle('centro', i === centro));
+    const k = real(centro);
+    if (k !== actual) { actual = k; puntosCarrusel.forEach((p, i) => p.setAttribute('aria-selected', String(i === k))); reiniciarAuto(); }
   }
   const pedirCarrusel = () => { if (!idC) idC = requestAnimationFrame(pintarCarrusel); };
   function irA(i, suave = true) {
-    const el = elementos[(i + elementos.length) % elementos.length];
+    const el = todos[Math.max(0, Math.min(todos.length - 1, i))];
     pistaC.scrollTo({ left: el.offsetLeft - (pistaC.clientWidth - el.offsetWidth) / 2, behavior: suave && !quieto ? 'smooth' : 'auto' });
   }
-  pistaC.addEventListener('scroll', pedirCarrusel, { passive: true });
+  // Si quedó en una copia, pasa a la original de la misma pantalla (se ven idénticas).
+  function asentar() {
+    clearTimeout(asentar.t);
+    if (tiron || tocandoC) return;
+    pintarCarrusel();
+    if (centro >= C && centro < C + N) return;
+    const salto = todos[C + real(centro)].offsetLeft - todos[centro].offsetLeft;
+    pistaC.classList.add('saltando');
+    pistaC.scrollLeft += salto;
+    pintarCarrusel();
+    requestAnimationFrame(() => requestAnimationFrame(() => pistaC.classList.remove('saltando')));
+  }
+  pistaC.addEventListener('scroll', () => { pedirCarrusel(); clearTimeout(asentar.t); asentar.t = setTimeout(asentar, 180); }, { passive: true });
+  if ('onscrollend' in pistaC) pistaC.addEventListener('scrollend', asentar);
   addEventListener('resize', pedirCarrusel);
+
+  // Pasa sola a la siguiente cada 5 s; se detiene mientras el ratón está encima, se toca, se usa con teclado, la ventana está abierta o no se ve.
+  function correAuto() { return enVistaC && !encima && !dentroC && !tocandoC && !tiron && modalC.hidden && !document.hidden && !pausadoC; }
+  function programarAuto() {
+    const corre = correAuto();
+    if (corre && !reloj) { desde = performance.now(); reloj = setTimeout(avanzarAuto, restante); }
+    else if (!corre && reloj) { clearTimeout(reloj); reloj = 0; restante = Math.max(0, restante - (performance.now() - desde)); }
+    carrusel.classList.toggle('en-pausa', !corre);
+    carrusel.classList.toggle('sin-auto', pausadoC);
+  }
+  function avanzarAuto() { reloj = 0; restante = ESPERA; irA(centro + 1); programarAuto(); }
+  function reiniciarAuto() { clearTimeout(reloj); reloj = 0; restante = ESPERA; programarAuto(); }
+  function ponerPausa(p) {
+    pausadoC = p;
+    botonPausa.setAttribute('aria-pressed', String(p));
+    botonPausa.setAttribute('aria-label', p ? 'Reanudar el paso automático' : 'Pausar el paso automático');
+    reiniciarAuto();
+  }
+  botonPausa.addEventListener('click', () => ponerPausa(!pausadoC));
+  ponerPausa(pausadoC);
+  carrusel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { encima = true; programarAuto(); } });
+  carrusel.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { encima = false; programarAuto(); } });
+  carrusel.addEventListener('focusin', (e) => { dentroC = e.target.matches(':focus-visible'); programarAuto(); });
+  carrusel.addEventListener('focusout', (e) => { if (!carrusel.contains(e.relatedTarget)) { dentroC = false; programarAuto(); } });
+  pistaC.addEventListener('touchstart', () => { tocandoC = true; programarAuto(); }, { passive: true });
+  const finToque = () => { tocandoC = false; programarAuto(); clearTimeout(asentar.t); asentar.t = setTimeout(asentar, 180); };
+  pistaC.addEventListener('touchend', finToque, { passive: true });
+  pistaC.addEventListener('touchcancel', finToque, { passive: true });
+  document.addEventListener('visibilitychange', programarAuto);
+  new IntersectionObserver(([e]) => { enVistaC = e.isIntersecting; programarAuto(); }, { threshold: .35 }).observe(carrusel);
+
+  // Ir a una pantalla por su número: a la copia más cercana, para no cruzar todo el carrusel.
+  const cercana = (i) => [C + i - N, C + i, C + i + N].filter((k) => k >= 0 && k < todos.length).reduce((m, k) => (Math.abs(k - centro) < Math.abs(m - centro) ? k : m));
   $$('[data-paso]', carrusel).forEach((b) => b.addEventListener('click', () => irA(centro + Number(b.dataset.paso))));
-  puntosCarrusel.forEach((p, i) => p.addEventListener('click', () => irA(i)));
+  puntosCarrusel.forEach((p, i) => p.addEventListener('click', () => irA(cercana(i))));
   pistaC.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); irA(centro + (e.key === 'ArrowRight' ? 1 : -1)); }
   });
   // Con ratón también se arrastra; al soltar, la pantalla más cercana queda en el centro.
-  let tiron = null;
   pistaC.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     tiron = { x: e.clientX, left: pistaC.scrollLeft, movido: false, id: e.pointerId };
+    programarAuto();
   });
   pistaC.addEventListener('pointermove', (e) => {
     if (!tiron || e.pointerId !== tiron.id) return;
@@ -590,6 +645,7 @@
   const soltarTiron = () => {
     if (!tiron) return;
     const movido = tiron.movido; tiron = null;
+    programarAuto();
     if (!movido) return;
     pistaC.classList.remove('arrastrando');
     pintarCarrusel(); irA(centro);
@@ -597,8 +653,10 @@
   };
   pistaC.addEventListener('pointerup', soltarTiron);
   pistaC.addEventListener('pointercancel', soltarTiron);
-  elementos.forEach((el, i) => $('.carrusel-boton', el).addEventListener('click', () => { if (i === centro) abrirModal(i, $('.carrusel-boton', el)); else irA(i); }));
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { irA(Math.max(0, centro), false); pintarCarrusel(); o.disconnect(); } }).observe(carrusel);
+  todos.forEach((el, k) => { const boton = $('.carrusel-boton', el); boton.addEventListener('click', () => { if (k === centro) abrirModal(real(k), boton); else irA(k); }); });
+  // La primera vez que se ve, empieza en Inicio.
+  let colocado = false;
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { colocado = true; irA(C, false); pintarCarrusel(); o.disconnect(); } }).observe(carrusel);
   pintarCarrusel();
 
   /* Ventana de cada pantalla. Puntos: [x %, y %, lado ('i' izquierda, 'd' derecha), título, descripción], medidos sobre las capturas. */
@@ -649,6 +707,7 @@
     if (modal.hidden) {
       modal.hidden = false; document.body.style.overflow = 'hidden';
       requestAnimationFrame(() => modal.classList.add('abierto'));
+      programarAuto();
       $('.modal-cerrar', modal).focus({ preventScroll: true });
     }
     const listo = () => requestAnimationFrame(() => requestAnimationFrame(trazarModal));
@@ -675,7 +734,7 @@
   function cerrarModal() {
     if (modal.hidden) return;
     modal.classList.remove('abierto'); document.body.style.overflow = '';
-    setTimeout(() => { modal.hidden = true; }, 360);
+    setTimeout(() => { modal.hidden = true; programarAuto(); }, 360);
     if (origenM) origenM.focus({ preventScroll: true });
   }
   modal.addEventListener('click', (e) => {
@@ -716,5 +775,5 @@
     requestAnimationFrame(() => { pedirLineas(); alDesplazar(); });
   });
   if (document.fonts) document.fonts.ready.then(pedirLineas);
-  addEventListener('load', () => { pedirLineas(); irA(Math.max(0, centro), false); pintarCarrusel(); });
+  addEventListener('load', () => { pedirLineas(); if (colocado) irA(C + actual, false); pintarCarrusel(); });
 })();

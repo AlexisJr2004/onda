@@ -195,7 +195,7 @@
   const observarRevela = (raizEl = document) => $$('.revela:not(.vista)', raizEl).forEach((el) => revelar.observe(el));
   // Las animaciones decorativas solo corren mientras se ven (como en la app).
   const enPantalla = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('en-pantalla', e.isIntersecting)));
-  $$('.escenario, .caja-nueva, .estilos, .relojes, .zona-inferior').forEach((el) => { el.classList.add('pausable'); enPantalla.observe(el); });
+  $$('.escenario, .caja-nueva, .estilos, .zona-inferior').forEach((el) => { el.classList.add('pausable'); enPantalla.observe(el); });
 
   /* ===================== Anotaciones de la portada: una línea con codo une cada punto con su tarjeta ===================== */
   const escena = $('#escena'), svgLineas = $('#lineas');
@@ -254,41 +254,6 @@
     }
     eq.innerHTML = html;
   });
-
-  /* ===================== Relojes: la pantalla de Onda en Wear OS ===================== */
-  const versos = ['Camino descalzo por la orilla', 'y el cielo se pinta de naranja', 'Guardé tu nombre en una canción', 'que suena cada vez que no estás', 'Te voy a esperar', 'con la luz que no se apaga'];
-  let verso = 4;
-  const relojes = $$('.pantalla-onda').map((pantalla) => {
-    const r = { pantalla, anillo: $('.progreso-r', pantalla), play: $('[data-r="play"]', pantalla), pos: 196, dur: 412, suena: true, visible: false };
-    const pintar = () => { r.anillo.style.strokeDashoffset = (100 * (1 - r.pos / r.dur)).toFixed(2); };
-    r.pintar = pintar;
-    pantalla.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-r]'); if (!b) return;
-      const accion = b.dataset.r;
-      if (accion === 'play') { r.suena = !r.suena; r.play.classList.toggle('pausado', !r.suena); r.play.setAttribute('aria-label', r.suena ? 'Pausar' : 'Reproducir'); }
-      if (accion === 'anterior') r.pos = 0;
-      if (accion === 'siguiente') r.pos = Math.floor(Math.random() * r.dur);
-      if (accion === 'letra' || accion === 'volver') $('.vista-letra', pantalla).hidden = accion === 'volver';
-      if (accion === 'megusta') { b.classList.toggle('lleno'); b.setAttribute('aria-label', b.classList.contains('lleno') ? 'Quitar de Tus me gusta' : 'Añadir a Tus me gusta'); }
-      pintar();
-    });
-    new IntersectionObserver(([e]) => { r.visible = e.isIntersecting; }).observe(pantalla);
-    pintar();
-    return r;
-  });
-  setInterval(() => { if (document.hidden) return; relojes.forEach((r) => { if (r.visible && r.suena) { r.pos = (r.pos + 1) % r.dur; r.pintar(); } }); }, 1000);
-  const versoW = $('#versoW'), siguienteW = $('#siguienteW');
-  setInterval(() => {
-    if (document.hidden || quieto) return;
-    const objetivos = [versoW, siguienteW, ...$$('.vista-letra:not([hidden]) .verso-x, .vista-letra:not([hidden]) .sig-x')];
-    objetivos.forEach((el) => el.classList.add('cambia'));
-    setTimeout(() => {
-      verso = (verso + 1) % versos.length;
-      versoW.textContent = versos[verso]; siguienteW.textContent = versos[(verso + 1) % versos.length];
-      $$('.vista-letra').forEach((vl) => { $('.verso-x', vl).textContent = versos[verso]; $('.sig-x', vl).textContent = versos[(verso + 1) % versos.length]; });
-      objetivos.forEach((el) => el.classList.remove('cambia'));
-    }, 350);
-  }, 3200);
 
   /* ===================== Escenas: control segmentado, escenario y Nivel de Liquid Glass ===================== */
   const seg = $('#segEscenas'), botonesSeg = $$('button', seg), escenario = $('#escenario'), nota = $('#escenaNota');
@@ -500,7 +465,7 @@
    * ===================================================================== */
   const NOV = window.NOVEDADES || { cats: [], items: [] };
   const COLOR_CAT = { personal: 'naranja', diseno: 'indigo', inicio: 'amarillo', ahora: 'rosa', sonido: 'morado', tu: 'rojo', descubrir: 'turquesa', fiesta: 'verde', fluidez: 'verde', mas: 'gris' };
-  const ICONO_CAT = { personal: '#i-pincel', diseno: '#i-capas', inicio: '#i-casa', ahora: '#i-play', sonido: '#i-ondas', tu: '#i-corazon', descubrir: '#i-lupa', fiesta: '#i-nota', fluidez: '#i-rayo', mas: '#i-reloj' };
+  const ICONO_CAT = { personal: '#i-pincel', diseno: '#i-capas', inicio: '#i-casa', ahora: '#i-play', sonido: '#i-ondas', tu: '#i-corazon', descubrir: '#i-lupa', fiesta: '#i-nota', fluidez: '#i-rayo', mas: '#i-hora' };
   const lista = $('#novedadesLista'), filtros = $('#filtros'), buscar = $('#buscarNovedad'), resumen = $('#novedadesResumen'), verTodas = $('#verTodas');
   $('#totalNovedades').textContent = NOV.items.length;
   verTodas.innerHTML = `Ver las ${NOV.items.length} novedades<svg><use href="#i-flecha"/></svg>`;
@@ -564,7 +529,7 @@
     ['morado', '#i-ondas', 'Ecualizador profesional', '10 bandas, 16 estilos y un perfil para cada audífono.'],
     ['verde', '#i-rayo', 'AutoMix', 'Transiciones como un DJ, al ritmo de cada canción.'],
     ['turquesa', '#i-lupa', '¿Qué suena?', 'Reconoce lo que suena: primero en tu música, sin internet.'],
-    ['amarillo', '#i-reloj', 'Despertador y hora de dormir', 'Despierta con tu música y duérmete con un fundido suave.'],
+    ['amarillo', '#i-hora', 'Despertador y hora de dormir', 'Despierta con tu música y duérmete con un fundido suave.'],
     ['rojo', '#i-corazon', 'Tu espacio y logros', 'Momentos, sesiones, calendario y 15 medallas.'],
     ['azul', '#i-telefono', 'Android Auto', 'Tu música, tus playlists y tus me gusta en el coche.'],
     ['verde', '#i-bajar', 'Copias de seguridad', 'Un archivo con tus playlists y ajustes para cambiar de teléfono.'],
@@ -574,79 +539,67 @@
   observarRevela();
 
   /* =====================================================================
-   * 03 · Galería en arco: las pantallas avanzan sobre un arco; al pasar el puntero se detiene y explica cada una.
+   * 03 · Diseño: carrusel de pantallas. La del centro se ve recta y grande; las de los lados giran y se apagan.
+   * Tocar la del centro abre su ventana; tocar otra la trae al centro.
    * ===================================================================== */
-  const arco = $('#arco'), elementos = $$('.arco-item', arco), info = $('#arcoInfo');
-  let desplazado = 0, ultimoT = 0, detenido = false, verArco = false, idArco = 0, activo = null;
-  let ancho = 0, paso = 0, total = 0, radio = 0, altoItem = 0;
-  const arriba = 32;
-  function medirArco() {
-    ancho = arco.clientWidth; const w = elementos[0].offsetWidth;
-    paso = w + Math.max(16, w * .14); total = paso * elementos.length; radio = Math.max(1200, ancho * 1.15);
-    altoItem = w * 1547 / 720;
-    const caida = radio - Math.sqrt(Math.max(radio * radio - (ancho / 2) ** 2, 0));
-    arco.style.height = Math.round(arriba + altoItem + Math.min(caida, 160) + (matchMedia('(hover: none)').matches ? 56 : 150)) + 'px';
-  }
-  function posicion(i) {
-    let x = (i * paso - desplazado) % total; if (x < 0) x += total; if (x > total / 2) x -= total;
-    const y = radio - Math.sqrt(Math.max(radio * radio - x * x, 0));
-    const giro = Math.asin(Math.max(-1, Math.min(1, x / radio))) * 180 / Math.PI;
-    return { x, y, giro };
-  }
-  function colocar() {
+  const carrusel = $('#carrusel'), pistaC = $('#carruselPista'), elementos = $$('.carrusel-item', pistaC), puntosC = $('#carruselPuntos');
+  puntosC.innerHTML = elementos.map((el) => `<button type="button" role="tab" aria-selected="false" aria-label="${esc(el.dataset.titulo)}"></button>`).join('');
+  const puntosCarrusel = $$('button', puntosC);
+  let centro = -1, idC = 0;
+  function pintarCarrusel() {
+    idC = 0;
+    const r = pistaC.getBoundingClientRect(), mitad = r.left + r.width / 2;
+    let mejor = 0, dmin = Infinity;
     elementos.forEach((el, i) => {
-      const { x, y, giro } = posicion(i);
-      el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), ${y.toFixed(1)}px, 0) rotate(${giro.toFixed(2)}deg)`;
-      el.style.zIndex = String(1000 - Math.round(Math.abs(x)));
-      el.style.visibility = Math.abs(x) > ancho / 2 + paso * 1.5 ? 'hidden' : 'visible';
+      const b = el.getBoundingClientRect();
+      const d = (b.left + b.width / 2 - mitad) / (b.width || 1);
+      el.style.setProperty('--d', Math.max(-2, Math.min(2, d)).toFixed(3));
+      el.style.setProperty('--a', Math.min(1, Math.abs(d)).toFixed(3));
+      if (Math.abs(d) < dmin) { dmin = Math.abs(d); mejor = i; }
     });
-  }
-  function mostrar(el) {
-    if (activo) activo.classList.remove('activo');
-    activo = el; el.classList.add('activo');
-    $('b', info).textContent = el.dataset.titulo; $('p', info).textContent = el.dataset.texto;
-    const { x, y } = posicion(elementos.indexOf(el));
-    const anchoInfo = info.offsetWidth, centro = ancho / 2 + x;
-    const izq = Math.max(12, Math.min(ancho - anchoInfo - 12, centro - anchoInfo / 2));
-    info.style.setProperty('--ix', izq + 'px');
-    info.style.setProperty('--iy', (arriba + altoItem + y + 22) + 'px');
-    info.classList.add('visible');
-  }
-  function ocultar() { if (activo) activo.classList.remove('activo'); activo = null; info.classList.remove('visible'); }
-  function bucleArco(t) {
-    idArco = 0;
-    if (!verArco || document.hidden) return;
-    if (!detenido && !quieto) desplazado += Math.min(64, t - (ultimoT || t)) * .045;
-    ultimoT = t; colocar();
-    if (!quieto) idArco = requestAnimationFrame(bucleArco);
-  }
-  const animarArco = () => { if (!idArco) idArco = requestAnimationFrame(bucleArco); };
-  let arrastre = null;
-  arco.addEventListener('pointerover', (e) => { const el = e.target.closest('.arco-item'); if (el && e.pointerType === 'mouse' && !arrastre) { detenido = true; mostrar(el); } });
-  arco.addEventListener('pointerleave', () => { if (modal.hidden) { detenido = false; ocultar(); } });
-  elementos.forEach((el) => {
-    el.addEventListener('focus', () => { detenido = true; mostrar(el); });
-    el.addEventListener('blur', () => { if (modal.hidden) { detenido = false; ocultar(); } });
-  });
-  arco.addEventListener('pointerdown', (e) => { arrastre = { x: e.clientX, inicio: desplazado, movido: false }; arco.setPointerCapture(e.pointerId); });
-  arco.addEventListener('pointermove', (e) => {
-    if (!arrastre) return;
-    const dx = e.clientX - arrastre.x;
-    if (Math.abs(dx) > 6) { arrastre.movido = true; arco.classList.add('arrastrando'); ocultar(); }
-    if (arrastre.movido) { desplazado = arrastre.inicio - dx; colocar(); }
-  });
-  arco.addEventListener('pointerup', (e) => {
-    if (arrastre && !arrastre.movido) {
-      const el = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList && n.classList.contains('arco-item'));
-      if (el) abrirModal(elementos.indexOf(el), el);
+    if (mejor !== centro) {
+      centro = mejor;
+      puntosCarrusel.forEach((p, i) => p.setAttribute('aria-selected', String(i === centro)));
+      elementos.forEach((el, i) => el.classList.toggle('centro', i === centro));
     }
-    arrastre = null; arco.classList.remove('arrastrando');
+  }
+  const pedirCarrusel = () => { if (!idC) idC = requestAnimationFrame(pintarCarrusel); };
+  function irA(i, suave = true) {
+    const el = elementos[(i + elementos.length) % elementos.length];
+    pistaC.scrollTo({ left: el.offsetLeft - (pistaC.clientWidth - el.offsetWidth) / 2, behavior: suave && !quieto ? 'smooth' : 'auto' });
+  }
+  pistaC.addEventListener('scroll', pedirCarrusel, { passive: true });
+  addEventListener('resize', pedirCarrusel);
+  $$('[data-paso]', carrusel).forEach((b) => b.addEventListener('click', () => irA(centro + Number(b.dataset.paso))));
+  puntosCarrusel.forEach((p, i) => p.addEventListener('click', () => irA(i)));
+  pistaC.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); irA(centro + (e.key === 'ArrowRight' ? 1 : -1)); }
   });
-  arco.addEventListener('pointercancel', () => { arrastre = null; arco.classList.remove('arrastrando'); });
-  new IntersectionObserver(([e]) => { verArco = e.isIntersecting; ultimoT = 0; animarArco(); }).observe(arco);
-  addEventListener('resize', () => { medirArco(); colocar(); });
-  document.addEventListener('visibilitychange', () => { ultimoT = 0; animarArco(); });
-  medirArco(); colocar();
+  // Con ratón también se arrastra; al soltar, la pantalla más cercana queda en el centro.
+  let tiron = null;
+  pistaC.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    tiron = { x: e.clientX, left: pistaC.scrollLeft, movido: false, id: e.pointerId };
+  });
+  pistaC.addEventListener('pointermove', (e) => {
+    if (!tiron || e.pointerId !== tiron.id) return;
+    const dx = e.clientX - tiron.x;
+    if (!tiron.movido && Math.abs(dx) > 6) { tiron.movido = true; pistaC.setPointerCapture(e.pointerId); pistaC.classList.add('arrastrando'); }
+    if (tiron.movido) pistaC.scrollLeft = tiron.left - dx;
+  });
+  const soltarTiron = () => {
+    if (!tiron) return;
+    const movido = tiron.movido; tiron = null;
+    if (!movido) return;
+    pistaC.classList.remove('arrastrando');
+    pintarCarrusel(); irA(centro);
+    pistaC.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); }, { once: true, capture: true });
+  };
+  pistaC.addEventListener('pointerup', soltarTiron);
+  pistaC.addEventListener('pointercancel', soltarTiron);
+  elementos.forEach((el, i) => $('.carrusel-boton', el).addEventListener('click', () => { if (i === centro) abrirModal(i, $('.carrusel-boton', el)); else irA(i); }));
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { irA(Math.max(0, centro), false); pintarCarrusel(); o.disconnect(); } }).observe(carrusel);
+  pintarCarrusel();
 
   /* Ventana de cada pantalla. Puntos: [x %, y %, lado ('i' izquierda, 'd' derecha), título, descripción], medidos sobre las capturas. */
   const PANTALLAS = {
@@ -698,7 +651,6 @@
       requestAnimationFrame(() => modal.classList.add('abierto'));
       $('.modal-cerrar', modal).focus({ preventScroll: true });
     }
-    detenido = true; ocultar();
     const listo = () => requestAnimationFrame(() => requestAnimationFrame(trazarModal));
     if (imgM.complete) listo(); else imgM.onload = listo;
   }
@@ -724,7 +676,6 @@
     if (modal.hidden) return;
     modal.classList.remove('abierto'); document.body.style.overflow = '';
     setTimeout(() => { modal.hidden = true; }, 360);
-    detenido = false;
     if (origenM) origenM.focus({ preventScroll: true });
   }
   modal.addEventListener('click', (e) => {
@@ -733,9 +684,6 @@
   });
   document.addEventListener('keydown', (e) => {
     if (modal.hidden) {
-      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('arco-item')) {
-        e.preventDefault(); abrirModal(elementos.indexOf(document.activeElement), document.activeElement);
-      }
       return;
     }
     if (e.key === 'Escape') cerrarModal();
@@ -760,16 +708,6 @@
   }
   addEventListener('scroll', () => { if (!esperandoScroll) { esperandoScroll = true; requestAnimationFrame(alDesplazar); } }, { passive: true });
 
-  /* ===================== Huella SHA-256 ===================== */
-  $('#copiarHuella').addEventListener('click', async (e) => {
-    const b = e.currentTarget, use = $('use', b);
-    try { await navigator.clipboard.writeText($('#huella').textContent.trim()); } catch (err) {
-      const r = document.createRange(); r.selectNodeContents($('#huella')); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    }
-    use.setAttribute('href', '#i-ok'); b.style.color = 'var(--azul)';
-    setTimeout(() => { use.setAttribute('href', '#i-copiar'); b.style.color = ''; }, 1600);
-  });
-
   $('#anio').textContent = new Date().getFullYear();
 
   /* ===================== Empieza ===================== */
@@ -778,5 +716,5 @@
     requestAnimationFrame(() => { pedirLineas(); alDesplazar(); });
   });
   if (document.fonts) document.fonts.ready.then(pedirLineas);
-  addEventListener('load', () => { pedirLineas(); medirArco(); colocar(); });
+  addEventListener('load', () => { pedirLineas(); irA(Math.max(0, centro), false); pintarCarrusel(); });
 })();

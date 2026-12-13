@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Onda 2.93 · Tu música. Tu lugar.</title>
-  <meta name="description" content="Onda 2.93, el reproductor de música para Android: Liquid Glass en toda la app, Replay, sonido Lossless y Hi-Res, 20 iconos, 9 tipografías, letras palabra por palabra y Wear OS. Sin cuentas ni anuncios.">
+  <meta name="description" content="Onda 2.93, el reproductor de música para Android: Liquid Glass en toda la app, Replay, sonido Lossless y Hi-Res, 20 iconos, 9 tipografías y letras palabra por palabra. Sin cuentas ni anuncios.">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/onda.css">
 
   <!-- El tema elegido en una visita anterior, antes de pintar nada (sin destello). -->
@@ -61,7 +61,7 @@
     <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 2.8c.5 4.6 2.6 6.9 7.2 7.4-4.6.5-6.7 2.8-7.2 7.4-.5-4.6-2.6-6.9-7.2-7.4 4.6-.5 6.7-2.8 7.2-7.4z" fill="currentColor"/><path d="M18.6 15.4c.2 1.9 1.1 2.8 3 3-1.9.2-2.8 1.1-3 3-.2-1.9-1.1-2.8-3-3 1.9-.2 2.8-1.1 3-3z" fill="currentColor" opacity=".7"/></symbol>
     <symbol id="i-pincel" viewBox="0 0 24 24"><path d="M19.6 3.4a1.6 1.6 0 0 1 1 2.6l-7.9 9.1-3.8-3.8 9.1-7.9a1.6 1.6 0 0 1 1.6 0z" fill="currentColor"/><path d="M8.1 12.4l3.5 3.5c-.4 2.8-2.4 4.8-5.6 4.8H3.4c1.1-.9 1.4-2 1.5-3.4.2-2.6 1.3-4.6 3.2-4.9z" fill="currentColor" opacity=".75"/></symbol>
     <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13.4 2.5 5 13.4h6l-1.4 8.1 8.4-10.9h-6z" fill="currentColor"/></symbol>
-    <symbol id="i-reloj" viewBox="0 0 24 24"><rect x="6.2" y="6" width="11.6" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 6l.7-3h5.4l.7 3M8.6 18l.7 3h5.4l.7-3M12 9.5V12l1.6 1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hora" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.4V12l3.2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-ondas" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="10" width="2.6" height="4" rx="1.3"/><rect x="7.2" y="6" width="2.6" height="12" rx="1.3"/><rect x="11.4" y="3" width="2.6" height="18" rx="1.3"/><rect x="15.6" y="7" width="2.6" height="10" rx="1.3"/><rect x="19.8" y="10" width="1.4" height="4" rx=".7"/></g></symbol>
   </svg>
 
@@ -89,7 +89,7 @@
             <li><a href="#personaliza">Personaliza</a></li>
             <li><a href="#novedades">Novedades</a></li>
             <li><a href="#galeria">Diseño</a></li>
-            <li><a href="#reloj">Wear OS</a></li>
+            <li><a href="#privacidad">Privacidad</a></li>
           </ul>
           <button type="button" class="cristal boton-redondo" id="temaBoton" aria-label="Tema: automático"><svg class="i-tema"><use href="#i-auto"/></svg></button>
           <a href="#descargar" class="boton-primario chico solo-ancho"><svg><use href="#i-bajar"/></svg>Descargar</a>
@@ -99,7 +99,7 @@
             </button>
             <div id="menu" class="menu cristal" hidden>
               <a href="#nuevo">Lo nuevo</a><a href="#personaliza">Personaliza</a><a href="#novedades">Todas las novedades</a><a href="#producto">Producto</a>
-              <a href="#galeria">Diseño</a><a href="#reloj">Wear OS</a><a href="#privacidad">Privacidad</a><a href="#descargar" class="menu-descargar">Descargar Onda 2.93</a>
+              <a href="#galeria">Diseño</a><a href="#privacidad">Privacidad</a><a href="#descargar" class="menu-descargar">Descargar Onda 2.93</a>
             </div>
           </div>
         </nav>
@@ -109,8 +109,8 @@
       <div class="heroe">
         <div class="izquierda">
           <span class="pastilla cristal entra" style="--i:1"><span class="punto-vivo"></span>Nuevo · Onda 2.93 para Android</span>
-          <h1 class="titulo-grande entra" style="--i:2">Tu música.<br><span class="degradado-texto">Tu lugar.</span></h1>
-          <p class="entradilla entra" style="--i:3">Liquid Glass en toda la app, Replay, sonido sin pérdida y veinte iconos para elegir. La música de tu teléfono, como nunca la habías visto.</p>
+          <h1 class="titulo-grande entra" style="--i:2"><span class="linea">Tu música.</span><span class="linea degradado-texto">Tu lugar.</span></h1>
+          <p class="entradilla heroe-entradilla entra" style="--i:3">El reproductor para la música de tu teléfono, hecho de cristal. Replay, sonido sin pérdida, veinte iconos y nueve tipografías para hacerlo tuyo.</p>
 
           <div class="acciones entra" style="--i:4">
             <a class="boton-primario rebota" href="#descargar"><svg><use href="#i-bajar"/></svg>Descargar gratis</a>
@@ -123,7 +123,7 @@
           <!-- Datos clave -->
           <div class="datos-clave entra" style="--i:5">
             <div class="dato cristal"><span class="icono-cuadro azul"><svg><use href="#i-telefono"/></svg></span><b>Android 8<small>+</small></b><span>Desde Oreo en adelante</span></div>
-            <div class="dato cristal"><span class="icono-cuadro indigo"><svg><use href="#i-reloj"/></svg></span><b>Wear OS 3<small>+</small></b><span>Letra, tile y complicación</span></div>
+            <div class="dato cristal"><span class="icono-cuadro morado"><svg><use href="#i-ondas"/></svg></span><b>Hi-Res</b><span>Lossless hasta 24 bits</span></div>
             <div class="dato cristal"><span class="icono-cuadro verde"><svg><use href="#i-candado"/></svg></span><b>0 anuncios</b><span>Sin cuentas ni rastreo</span></div>
             <div class="dato cristal"><span class="icono-cuadro naranja"><svg><use href="#i-bajar"/></svg></span><b>80 MB</b><span>Versión 2.93 · APK</span></div>
           </div>
@@ -145,31 +145,6 @@
           </div>
           <div class="sombra-suelo" aria-hidden="true"></div>
 
-          <!-- Reloj: la pantalla de Onda en Wear OS -->
-          <div class="reloj-hero" id="relojHero">
-            <div class="reloj oscuro en-portada">
-              <span class="correa arriba"></span><span class="correa abajo"></span><span class="corona"></span><span class="lateral"></span>
-              <div class="caja">
-                <div class="pantalla-reloj pantalla-onda">
-                  <div class="portada-r"></div><div class="velo-r"></div>
-                  <svg class="anillo-r" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="pista-r" pathLength="100" d="M50 1.6 H76.4 A22 19.5 0 0 1 98.4 21.1 V78.9 A22 19.5 0 0 1 76.4 98.4 H23.6 A22 19.5 0 0 1 1.6 78.9 V21.1 A22 19.5 0 0 1 23.6 1.6 Z"/><path class="progreso-r" pathLength="100" d="M50 1.6 H76.4 A22 19.5 0 0 1 98.4 21.1 V78.9 A22 19.5 0 0 1 76.4 98.4 H23.6 A22 19.5 0 0 1 1.6 78.9 V21.1 A22 19.5 0 0 1 23.6 1.6 Z"/></svg>
-                  <div class="contenido-r">
-                    <b class="titulo-r">Mar de fondo</b>
-                    <span class="artista-r">Brisa Norte</span>
-                    <div class="botones-r">
-                      <button type="button" class="btn-r chico" data-r="anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-                      <button type="button" class="btn-r grande" data-r="play" aria-label="Pausar"><svg class="i-pausa" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-                      <button type="button" class="btn-r chico" data-r="siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
-                    </div>
-                    <button type="button" class="chip-r" data-r="letra">Letra</button>
-                    <button type="button" class="corazon-r" data-r="megusta" aria-label="Añadir a Tus me gusta"><svg viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3z"/></svg></button>
-                  </div>
-                  <button type="button" class="vista-letra" data-r="volver" hidden aria-label="Volver a los controles"><span class="portada-r"></span><span class="letra-w"><b class="verso-x">Te voy a esperar</b><span class="sig-x">con la luz que no se apaga</span></span></button>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <svg class="lineas" id="lineas" aria-hidden="true"></svg>
           <div class="anotacion cristal izq" data-para="i1"><b>Replay</b><small>Tu año en historias</small></div>
           <div class="anotacion cristal izq" data-para="i2"><b>Ruleta musical</b><small>Gira y Onda elige por ti</small></div>
@@ -182,7 +157,7 @@
 
       <!-- Zona inferior -->
       <div class="zona-inferior entra" style="--i:6">
-        <div class="paginacion" aria-hidden="true"><span>01</span><i></i><span>05</span></div>
+        <div class="paginacion" aria-hidden="true"><span>01</span><i></i><span>04</span></div>
 
         <article class="tarjeta cristal">
           <div>
@@ -485,7 +460,7 @@
         <div class="grupo">
           <p class="grupo-titulo">&nbsp;</p>
           <ul class="lista-ios">
-            <li><span class="icono-cuadro morado"><svg><use href="#i-reloj"/></svg></span><span class="fila-texto"><b>Pantalla ambiente con letra</b><small>Reloj grande, 21 tipografías y la letra donde quieras, con su tamaño.</small></span></li>
+            <li><span class="icono-cuadro morado"><svg><use href="#i-hora"/></svg></span><span class="fila-texto"><b>Pantalla ambiente con letra</b><small>Reloj grande, 21 tipografías y la letra donde quieras, con su tamaño.</small></span></li>
             <li><span class="icono-cuadro verde"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="fila-texto"><b>Idioma de la aplicación</b><small>Onda viene en español; descarga otro una vez y cambia al instante.</small></span></li>
             <li><span class="icono-cuadro naranja"><svg><use href="#i-rayo"/></svg></span><span class="fila-texto"><b>Movimiento y tacto</b><small>Profundidad, vibración y animaciones, como tú prefieras.</small></span></li>
           </ul>
@@ -535,84 +510,60 @@
       <div class="cabecera-seccion revela contenido">
         <p class="etiqueta">03 · Diseño</p>
         <h2 class="titulo-seccion">Cristal, luz<br><span class="degradado-texto">y color.</span></h2>
-        <p class="entradilla"><span class="solo-raton">Pasa el puntero sobre una pantalla para conocerla y tócala para verla en detalle.</span><span class="solo-tacto">Toca una pantalla para conocerla y desliza para ver más.</span></p>
+        <p class="entradilla">Desliza para ver las pantallas y toca la del centro para verla en detalle, con cada parte explicada.</p>
       </div>
-      <div class="arco" id="arco" aria-label="Pantallas de Onda. Pasa el puntero o toca una para ver qué hace.">
-        <div class="arco-pista" id="arcoPista">
-          <figure class="arco-item" tabindex="0" role="button" data-id="inicio" data-titulo="Inicio" data-texto="Replay, tu estación, la ruleta musical y lo que escuchaste hace poco, con el degradado de la portada que suena."><img src="img/pantallas/inicio.jpg" alt="Inicio" loading="lazy" draggable="false" width="720" height="1547"></figure>
-          <figure class="arco-item" tabindex="0" role="button" data-id="ahora-suena" data-titulo="Ahora suena" data-texto="La portada en grande, el video, los distintivos Lossless y Hi-Res, y la letra siempre a mano."><img src="img/pantallas/ahora-suena.jpg" alt="Ahora suena" loading="lazy" draggable="false" width="720" height="1547"></figure>
-          <figure class="arco-item" tabindex="0" role="button" data-id="replay" data-titulo="Replay" data-texto="Tu año con Onda: tus minutos, tus artistas en tarjetas grandes y el reel para compartir."><img src="img/pantallas/replay.jpg" alt="Replay" loading="lazy" draggable="false" width="720" height="1547"></figure>
-          <figure class="arco-item" tabindex="0" role="button" data-id="novedades" data-titulo="Novedades" data-texto="Lo último que añadiste, con la tarjeta tipo Wallet arriba y botones para reproducir o mezclar."><img src="img/pantallas/novedades.jpg" alt="Novedades" loading="lazy" draggable="false" width="720" height="1547"></figure>
-          <figure class="arco-item" tabindex="0" role="button" data-id="favoritos" data-titulo="Favoritos" data-texto="Tus me gusta y cuánto los has escuchado, en una lista agrupada."><img src="img/pantallas/favoritos.jpg" alt="Favoritos" loading="lazy" draggable="false" width="720" height="1547"></figure>
-          <figure class="arco-item" tabindex="0" role="button" data-id="biblioteca" data-titulo="Biblioteca" data-texto="Playlists, artistas, álbumes y carpetas, con un control de cristal para moverte entre ellos."><img src="img/pantallas/biblioteca.jpg" alt="Biblioteca" loading="lazy" draggable="false" width="720" height="1547"></figure>
-          <figure class="arco-item" tabindex="0" role="button" data-id="buscar" data-titulo="Buscar" data-texto="Busca artistas, canciones y álbumes, por voz o por estados de ánimo."><img src="img/pantallas/buscar.jpg" alt="Buscar" loading="lazy" draggable="false" width="720" height="1547"></figure>
-          <figure class="arco-item" tabindex="0" role="button" data-id="apariencia" data-titulo="Apariencia" data-texto="Tema claro, oscuro o automático y el color de la app, cada uno con su vista previa."><img src="img/pantallas/apariencia.jpg" alt="Apariencia" loading="lazy" draggable="false" width="720" height="1547"></figure>
-          <figure class="arco-item" tabindex="0" role="button" data-id="escenas" data-titulo="Fondo y cristal" data-texto="Tipografías, las escenas Cristal, Ambiente y Minimal, y el Nivel de Liquid Glass en vivo."><img src="img/pantallas/escenas.jpg" alt="Fondo y cristal" loading="lazy" draggable="false" width="720" height="1547"></figure>
+      <div class="carrusel" id="carrusel">
+        <div class="carrusel-pista" id="carruselPista" tabindex="0" aria-label="Pantallas de Onda">
+          <figure class="carrusel-item" data-id="inicio" data-titulo="Inicio" data-texto="Replay, tu estación, la ruleta musical y lo que escuchaste hace poco, con el degradado de la portada que suena.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Inicio en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/inicio.jpg" alt="Inicio" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Inicio</b><small>Replay, tu estación, la ruleta musical y lo que escuchaste hace poco, con el degradado de la portada que suena.</small></figcaption>
+          </figure>
+          <figure class="carrusel-item" data-id="ahora-suena" data-titulo="Ahora suena" data-texto="La portada en grande, el video, los distintivos Lossless y Hi-Res, y la letra siempre a mano.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Ahora suena en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/ahora-suena.jpg" alt="Ahora suena" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Ahora suena</b><small>La portada en grande, el video, los distintivos Lossless y Hi-Res, y la letra siempre a mano.</small></figcaption>
+          </figure>
+          <figure class="carrusel-item" data-id="replay" data-titulo="Replay" data-texto="Tu año con Onda: tus minutos, tus artistas en tarjetas grandes y el reel para compartir.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Replay en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/replay.jpg" alt="Replay" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Replay</b><small>Tu año con Onda: tus minutos, tus artistas en tarjetas grandes y el reel para compartir.</small></figcaption>
+          </figure>
+          <figure class="carrusel-item" data-id="novedades" data-titulo="Novedades" data-texto="Lo último que añadiste, con la tarjeta tipo Wallet arriba y botones para reproducir o mezclar.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Novedades en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/novedades.jpg" alt="Novedades" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Novedades</b><small>Lo último que añadiste, con la tarjeta tipo Wallet arriba y botones para reproducir o mezclar.</small></figcaption>
+          </figure>
+          <figure class="carrusel-item" data-id="favoritos" data-titulo="Favoritos" data-texto="Tus me gusta y cuánto los has escuchado, en una lista agrupada.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Favoritos en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/favoritos.jpg" alt="Favoritos" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Favoritos</b><small>Tus me gusta y cuánto los has escuchado, en una lista agrupada.</small></figcaption>
+          </figure>
+          <figure class="carrusel-item" data-id="biblioteca" data-titulo="Biblioteca" data-texto="Playlists, artistas, álbumes y carpetas, con un control de cristal para moverte entre ellos.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Biblioteca en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/biblioteca.jpg" alt="Biblioteca" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Biblioteca</b><small>Playlists, artistas, álbumes y carpetas, con un control de cristal para moverte entre ellos.</small></figcaption>
+          </figure>
+          <figure class="carrusel-item" data-id="buscar" data-titulo="Buscar" data-texto="Busca artistas, canciones y álbumes, por voz o por estados de ánimo.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Buscar en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/buscar.jpg" alt="Buscar" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Buscar</b><small>Busca artistas, canciones y álbumes, por voz o por estados de ánimo.</small></figcaption>
+          </figure>
+          <figure class="carrusel-item" data-id="apariencia" data-titulo="Apariencia" data-texto="Tema claro, oscuro o automático y el color de la app, cada uno con su vista previa.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Apariencia en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/apariencia.jpg" alt="Apariencia" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Apariencia</b><small>Tema claro, oscuro o automático y el color de la app, cada uno con su vista previa.</small></figcaption>
+          </figure>
+          <figure class="carrusel-item" data-id="escenas" data-titulo="Fondo y cristal" data-texto="Tipografías, las escenas Cristal, Ambiente y Minimal, y el Nivel de Liquid Glass en vivo.">
+            <button type="button" class="carrusel-boton" aria-label="Ver Fondo y cristal en detalle"><span class="telefono"><span class="pantalla"><img src="img/pantallas/escenas.jpg" alt="Fondo y cristal" class="captura" loading="lazy" draggable="false" width="720" height="1547"></span></span></button>
+            <figcaption><b>Fondo y cristal</b><small>Tipografías, las escenas Cristal, Ambiente y Minimal, y el Nivel de Liquid Glass en vivo.</small></figcaption>
+          </figure>
         </div>
-        <div class="arco-info cristal" id="arcoInfo" role="status" aria-live="polite"><b></b><p></p></div>
+        <div class="carrusel-controles">
+          <button type="button" class="cristal boton-redondo" data-paso="-1" aria-label="Pantalla anterior"><svg><use href="#i-atras"/></svg></button>
+          <div class="carrusel-puntos" id="carruselPuntos" role="tablist" aria-label="Elegir pantalla"></div>
+          <button type="button" class="cristal boton-redondo" data-paso="1" aria-label="Pantalla siguiente"><svg><use href="#i-flecha"/></svg></button>
+        </div>
       </div>
     </section>
 
-    <!-- ===================== 04 · WEAR OS ===================== -->
-    <section id="reloj" class="seccion">
-      <div class="cabecera-seccion dos-columnas revela">
-        <div>
-          <p class="etiqueta">04 · Wear OS</p>
-          <h2 class="titulo-seccion">También en<br><span class="degradado-texto">tu muñeca.</span></h2>
-        </div>
-        <p class="entradilla">Controla la música, sigue la letra y mira lo que suena desde la esfera o el tile de tu reloj.</p>
-      </div>
-      <div class="relojes cristal revela">
-        <figure class="reloj-figura">
-          <div class="reloj claro" id="relojPrincipal">
-            <span class="correa arriba"></span><span class="correa abajo"></span><span class="corona"></span><span class="lateral"></span>
-            <div class="caja">
-              <div class="pantalla-reloj pantalla-onda">
-                <div class="portada-r"></div><div class="velo-r"></div>
-                <svg class="anillo-r" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="pista-r" pathLength="100" d="M50 1.6 H76.4 A22 19.5 0 0 1 98.4 21.1 V78.9 A22 19.5 0 0 1 76.4 98.4 H23.6 A22 19.5 0 0 1 1.6 78.9 V21.1 A22 19.5 0 0 1 23.6 1.6 Z"/><path class="progreso-r" pathLength="100" d="M50 1.6 H76.4 A22 19.5 0 0 1 98.4 21.1 V78.9 A22 19.5 0 0 1 76.4 98.4 H23.6 A22 19.5 0 0 1 1.6 78.9 V21.1 A22 19.5 0 0 1 23.6 1.6 Z"/></svg>
-                <div class="contenido-r">
-                  <b class="titulo-r">Mar de fondo</b>
-                  <span class="artista-r">Brisa Norte</span>
-                  <div class="botones-r">
-                    <button type="button" class="btn-r chico" data-r="anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-                    <button type="button" class="btn-r grande" data-r="play" aria-label="Pausar"><svg class="i-pausa" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-                    <button type="button" class="btn-r chico" data-r="siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
-                  </div>
-                  <button type="button" class="chip-r" data-r="letra">Letra</button>
-                  <button type="button" class="corazon-r" data-r="megusta" aria-label="Añadir a Tus me gusta"><svg viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3z"/></svg></button>
-                </div>
-                <button type="button" class="vista-letra" data-r="volver" hidden aria-label="Volver a los controles"><span class="portada-r"></span><span class="letra-w"><b class="verso-x">Te voy a esperar</b><span class="sig-x">con la luz que no se apaga</span></span></button>
-              </div>
-            </div>
-          </div>
-          <figcaption><span class="etiqueta">Pantalla principal</span><small>Portada, progreso, controles y me gusta</small></figcaption>
-        </figure>
-
-        <figure class="reloj-figura">
-          <div class="reloj oscuro">
-            <span class="correa arriba"></span><span class="correa abajo"></span><span class="corona"></span><span class="lateral"></span>
-            <div class="caja">
-              <div class="pantalla-reloj pantalla-letra">
-                <div class="portada-l"></div>
-                <div class="letra-w" aria-live="off"><b id="versoW">Te voy a esperar</b><span id="siguienteW">con la luz que no se apaga</span></div>
-              </div>
-            </div>
-          </div>
-          <figcaption><span class="etiqueta">Letra</span><small>El verso que suena, grande, y el siguiente</small></figcaption>
-        </figure>
-      </div>
-      <div class="reloj-extras revela">
-        <span class="cristal pildora"><span class="icono-cuadro azul"><svg><use href="#i-nota"/></svg></span>Letras en el Galaxy Watch</span>
-        <span class="cristal pildora"><span class="icono-cuadro indigo"><svg><use href="#i-cuadros"/></svg></span>Tile con anillo de progreso</span>
-        <span class="cristal pildora"><span class="icono-cuadro naranja"><svg><use href="#i-reloj"/></svg></span>Complicación en la esfera</span>
-      </div>
-    </section>
-
-    <!-- ===================== 05 · PRIVACIDAD ===================== -->
+    <!-- ===================== 04 · PRIVACIDAD ===================== -->
     <section id="privacidad" class="seccion">
       <div class="privacidad-rejilla">
         <div class="revela">
-          <p class="etiqueta">05 · Privacidad</p>
+          <p class="etiqueta">04 · Privacidad</p>
           <h2 class="titulo-seccion">Tu música<br><span class="degradado-texto">es tuya.</span></h2>
         </div>
         <div class="principios">
@@ -630,7 +581,7 @@
         <img class="descarga-icono" src="img/onda.svg" alt="" width="104" height="104" id="descargaIcono">
         <p class="etiqueta">Ya disponible</p>
         <h2 class="titulo-seccion grande">Onda 2.93<br><span class="degradado-texto">ya está aquí.</span></h2>
-        <p class="entradilla">Gratis, para teléfonos con Android 8.0 o posterior y relojes con Wear OS.</p>
+        <p class="entradilla">Gratis, para teléfonos con Android 8.0 o posterior.</p>
         <a class="boton-primario grande rebota" id="botonDescarga" href="https://github.com/AlexisJr2004/onda/releases/latest/download/Onda.apk" download><svg><use href="#i-bajar"/></svg>Descargar Onda.apk</a>
         <p class="meta"><span>Versión 2.93</span><span>80 MB</span><span>APK</span></p>
 
@@ -640,12 +591,7 @@
           <li><span>3</span><p><b>Abre Onda.</b> Concede el permiso de música y audio, y tu biblioteca aparece sola.</p></li>
         </ol>
 
-        <div class="huella">
-          <span class="huella-etiqueta">SHA-256</span>
-          <code id="huella">C43411A38D249867E96EC1DC4498C8A44F8F137B6353C62DE5D5C0827F238FA3</code>
-          <button type="button" class="cristal boton-redondo chico" id="copiarHuella" aria-label="Copiar SHA-256"><svg><use href="#i-copiar"/></svg></button>
-        </div>
-        <p class="nota-pequena">Es una APK de desarrollo, firmada por Alex Music. Comprueba la huella si quieres asegurarte de que el archivo es el original.</p>
+        <p class="nota-pequena">Es una APK de desarrollo, firmada por Alex Music.</p>
       </div>
     </section>
   </main>
@@ -654,7 +600,7 @@
   <footer class="pie">
     <span class="pie-marca"><img src="img/onda.svg" alt="" width="20" height="20">ONDA</span>
     <span class="pie-linea" aria-hidden="true"></span>
-    <span>Diseñada para Android y Wear OS</span>
+    <span>Diseñada para Android</span>
     <span class="pie-derecha">© <span id="anio">2026</span> Alex Music</span>
   </footer>
 

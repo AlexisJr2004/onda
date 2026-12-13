@@ -1,12 +1,11 @@
 # Página de Onda
 
-Página de descarga de Onda 2.93. Publicada en https://alexisjr2004.github.io/onda/. Está hecha con HTML, CSS y JavaScript, sin nada que compilar. Usa la fuente Inter de Google Fonts.
+Página de descarga de Onda 2.93. Publicada en https://alexisjr2004.github.io/onda/. Está hecha con HTML, CSS y JavaScript, sin nada que compilar. Usa la fuente Inter de Google Fonts, con tamaño óptico: los títulos grandes usan su versión Display.
 
 Sigue la estructura de la página anterior («Próximamente», 2.27):
-- portada con el teléfono anotado y el reloj;
+- portada con el teléfono anotado;
 - producto;
-- galería en arco con su ventana de detalle;
-- Wear OS;
+- pantallas, ahora en carrusel, con su ventana de detalle;
 - privacidad.
 
 El estilo es el de la app 2.93:
@@ -28,7 +27,7 @@ Abre `index.html` con el navegador. Para verla tal como se publica, sírvela des
    - encabezado con menú de cristal y botón de tema;
    - «Tu música. Tu lugar.»;
    - datos clave;
-   - el teléfono con seis puntos anotados y el reloj Wear OS;
+   - el teléfono con seis puntos anotados;
    - tarjeta de letras y privacidad, ecualizador con el principio de Onda, y sello que lleva a la descarga.
 3. **01 · Lo nuevo:** lo más importante de 2.93:
    - las escenas y el Nivel de Liquid Glass, interactivos;
@@ -45,12 +44,11 @@ Abre `index.html` con el navegador. Para verla tal como se publica, sírvela des
    - el tema, que cambia la página;
    - los cuatro estilos de Ahora suena;
    - el resto de opciones de Apariencia.
-5. **Todas las novedades:** las 220 de Configuración → Novedades, agrupadas por tema, con buscador y filtros.
+5. **Todas las novedades:** las de Configuración → Novedades (217), agrupadas por tema, con buscador y filtros. Las del reloj Wear OS no se incluyen.
 6. **02 · Producto:** funciones y especificaciones.
-7. **03 · Diseño:** galería en arco. Cada pantalla abre una ventana con sus puntos explicados.
-8. **04 · Wear OS:** dos relojes interactivos.
-9. **05 · Privacidad.**
-10. **Descargar:** botón, pasos, SHA-256 y pie.
+7. **03 · Diseño:** carrusel de capturas en su marco de teléfono. La del centro se ve recta; al tocarla se abre una ventana con sus puntos explicados.
+8. **04 · Privacidad.**
+9. **Descargar:** botón, pasos y pie.
 
 Al bajar aparece un minirreproductor de cristal con la descarga.
 
@@ -61,7 +59,7 @@ Al bajar aparece un minirreproductor de cristal con la descarga.
 | `index.html` | Las secciones. |
 | `css/onda.css` | Los colores de la app, el cristal, las animaciones y la adaptación a móviles. |
 | `js/onda.js` | La apertura y todas las interacciones. |
-| `js/novedades.js` | Las 220 novedades, generadas desde `Extras.kt`. Las referencias internas a otros proyectos se quitaron del texto. |
+| `js/novedades.js` | Las novedades, generadas desde `Extras.kt`, sin las del reloj. Las referencias internas a otros proyectos se quitaron del texto. |
 | `img/onda.svg` | El icono Océano, el predeterminado de la app. |
 | `img/pantallas/` | Capturas de Onda 2.93 en la escena Cristal, sin la barra de estado. Miden 720 × 1547. |
 
@@ -86,7 +84,7 @@ Para revisar un instante concreto, abre `index.html?apertura=900`: la apertura s
 ## Al publicar una versión nueva
 
 1. Sube la APK nueva como `Onda.apk` en una nueva versión (release) del repositorio. El botón apunta a `releases/latest/download/Onda.apk`, así que no hace falta cambiarlo.
-2. En `index.html`, cambia el número de versión, el tamaño y el SHA-256. Aparecen en:
+2. En `index.html`, cambia el número de versión y el tamaño. Aparecen en:
    - la portada;
    - el minirreproductor;
    - el sello;

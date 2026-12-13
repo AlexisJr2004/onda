@@ -1,42 +1,73 @@
 # Página de Onda
 
-Página de descarga de Onda 2.93, con el mismo diseño que la app. Publicada en https://alexisjr2004.github.io/onda/. Está hecha con HTML, CSS y JavaScript, sin nada que compilar. Usa la fuente Inter de Google Fonts.
+Página de descarga de Onda 2.93. Publicada en https://alexisjr2004.github.io/onda/. Está hecha con HTML, CSS y JavaScript, sin nada que compilar. Usa la fuente Inter de Google Fonts.
 
-El diseño es el de la app:
+Sigue la estructura de la página anterior («Próximamente», 2.27):
+- portada con el teléfono anotado y el reloj;
+- producto;
+- galería en arco con su ventana de detalle;
+- Wear OS;
+- privacidad.
+
+El estilo es el de la app 2.93:
 - **Fondo:** gris de iOS.
 - **Tarjetas:** blancas.
-- **Liquid Glass:** desenfoque, tinte blanco al 42 % y borde de luz.
+- **Liquid Glass:** desenfoque, tinte al 42 % y borde de luz.
 - **Color:** azul de iOS.
 - **Temas:** claro y oscuro (automático, o el que elijas con el botón de arriba).
+
 
 ## Ver la página
 
 Abre `index.html` con el navegador. Para verla tal como se publica, sírvela desde la carpeta, por ejemplo con `npx serve`.
 
-## Qué contiene
+## Secciones
+
+1. **Apertura:** la animación de la app (detalles abajo).
+2. **Portada:**
+   - encabezado con menú de cristal y botón de tema;
+   - «Tu música. Tu lugar.»;
+   - datos clave;
+   - el teléfono con seis puntos anotados y el reloj Wear OS;
+   - tarjeta de letras y privacidad, ecualizador con el principio de Onda, y sello que lleva a la descarga.
+3. **01 · Lo nuevo:** lo más importante de 2.93:
+   - las escenas y el Nivel de Liquid Glass, interactivos;
+   - Replay;
+   - sonido Lossless y Hi-Res, ecualizador y AutoMix;
+   - la ruleta, tu estación y las pilas de widgets;
+   - Iluminación Edge;
+   - letras;
+   - fluidez y batería.
+4. **Personalización:**
+   - los 20 iconos de la app; al tocar uno se ve en una pantalla de inicio y cambia el icono de la pestaña;
+   - las 9 tipografías, con muestra;
+   - el color de la app;
+   - el tema, que cambia la página;
+   - los cuatro estilos de Ahora suena;
+   - el resto de opciones de Apariencia.
+5. **Todas las novedades:** las 220 de Configuración → Novedades, agrupadas por tema, con buscador y filtros.
+6. **02 · Producto:** funciones y especificaciones.
+7. **03 · Diseño:** galería en arco. Cada pantalla abre una ventana con sus puntos explicados.
+8. **04 · Wear OS:** dos relojes interactivos.
+9. **05 · Privacidad.**
+10. **Descargar:** botón, pasos, SHA-256 y pie.
+
+Al bajar aparece un minirreproductor de cristal con la descarga.
+
+## Archivos
 
 | Archivo o carpeta | Contenido |
 |---|---|
-| `index.html` | Las secciones, la barra de navegación flotante y la hoja de cada pantalla. Secciones: apertura, Inicio, Escenas (demostración interactiva), Funciones, Pantallas, Privacidad y Descargar. |
+| `index.html` | Las secciones. |
 | `css/onda.css` | Los colores de la app, el cristal, las animaciones y la adaptación a móviles. |
-| `js/onda.js` | Varias animaciones e interacciones (detalle abajo). |
+| `js/onda.js` | La apertura y todas las interacciones. |
+| `js/novedades.js` | Las 220 novedades, generadas desde `Extras.kt`. Las referencias internas a otros proyectos se quitaron del texto. |
 | `img/onda.svg` | El icono Océano, el predeterminado de la app. |
-| `img/pantallas/` | Capturas de Onda 2.93 en la escena Cristal, sin la barra de estado. |
+| `img/pantallas/` | Capturas de Onda 2.93 en la escena Cristal, sin la barra de estado. Miden 720 × 1547. |
 
-### Qué hace `js/onda.js`
-
-- **Apertura:** la misma de la app (`Intro.kt`), cuadro a cuadro. Los detalles están en la sección siguiente.
-- **Barra flotante:**
-  - Marca la sección en la que estás.
-  - Se pliega al bajar con el minirreproductor de descarga en la misma fila.
-  - Su pastilla se vuelve cristal al arrastrarla.
-- **Control segmentado de escenas:** con el Nivel de Liquid Glass.
-- **Galería:** una hoja que sube desde abajo y se cierra deslizándola hacia abajo.
-- **Detalles:**
-  - El teléfono se inclina con el puntero.
-  - El degradado de la portada cambia de color.
-  - Las secciones aparecen al desplazarte.
-  - Un botón copia el SHA-256.
+Los iconos se dibujan en SVG con los colores de `AppIcons.kt` y la nota de Onda. Para las tipografías se descargan de Google Fonts solo las letras de la muestra. Las que no son de Google Fonts se aproximan:
+- Condensada, con Roboto Condensed;
+- One UI, con la letra del sistema.
 
 ## La apertura
 
@@ -48,10 +79,17 @@ Es la animación con la que abre la app:
 
 La primera visita dura 2,3 s y muestra «Tu música. Tu lugar.». Las siguientes visitas duran 1,7 s. Un clic o una tecla la salta. Si el sistema pide reducir el movimiento, no se muestra.
 
+Mientras suena, la página no se pinta debajo, para que la apertura vaya fluida. Las secciones de abajo se pintan cuando se acercan a la pantalla.
+
 Para revisar un instante concreto, abre `index.html?apertura=900`: la apertura se queda quieta en ese milisegundo.
 
 ## Al publicar una versión nueva
 
 1. Sube la APK nueva como `Onda.apk` en una nueva versión (release) del repositorio. El botón apunta a `releases/latest/download/Onda.apk`, así que no hace falta cambiarlo.
-2. En `index.html`, cambia el número de versión, el tamaño y el SHA-256. Aparecen en el héroe, el minirreproductor y la sección Descargar.
-3. Si cambian pantallas, sustituye las capturas de `img/pantallas/` y conserva los nombres. Miden 720 × 1547 y no llevan barra de estado.
+2. En `index.html`, cambia el número de versión, el tamaño y el SHA-256. Aparecen en:
+   - la portada;
+   - el minirreproductor;
+   - el sello;
+   - la sección Descargar.
+3. Regenera `js/novedades.js` desde `Extras.kt` si hay novedades nuevas.
+4. Si cambian pantallas, sustituye las capturas de `img/pantallas/` y conserva los nombres. Miden 720 × 1547 y no llevan barra de estado.

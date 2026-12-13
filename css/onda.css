@@ -615,18 +615,15 @@ mark { background: color-mix(in srgb, var(--azul) 22%, transparent); color: inhe
 .carrusel-item figcaption small { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--texto-2); }
 .carrusel-controles { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 22px; }
 .carrusel-puntos { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--pastilla); }
-.carrusel-puntos button { position: relative; overflow: hidden; width: 8px; height: 8px; border-radius: 8px; background: var(--texto-3); transition: width .45s var(--ios), background-color .3s; }
-/* El punto activo se llena en los 5 s que faltan para pasar a la siguiente */
-.carrusel-puntos button[aria-selected="true"] { width: 34px; background: color-mix(in srgb, var(--azul) 26%, transparent); }
-.carrusel-puntos button[aria-selected="true"]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--azul); transform-origin: left; animation: llenarPunto 5s linear forwards; }
-.carrusel.en-pausa .carrusel-puntos button[aria-selected="true"]::after { animation-play-state: paused; }
-.carrusel.sin-auto .carrusel-puntos button[aria-selected="true"]::after { animation: none; }
-@keyframes llenarPunto { from { transform: scaleX(0); } }
+.carrusel-puntos button { width: 8px; height: 8px; border-radius: 8px; background: var(--texto-3); transition: width .45s var(--ios), background-color .3s; }
+.carrusel-puntos button[aria-selected="true"] { width: 24px; background: var(--azul); }
 .carrusel-pausa { margin-left: 4px; }
 .carrusel-pausa svg { width: 15px; height: 15px; }
 .carrusel-pausa .i-seguir, .carrusel-pausa[aria-pressed="true"] .i-pausa { display: none; }
 .carrusel-pausa[aria-pressed="true"] .i-seguir { display: block; }
 .carrusel-pista.saltando * { transition: none !important; }
+/* Mientras se desliza solo, sin imán: al detenerse vuelve a encajar en el centro */
+.carrusel-pista.auto-mueve { scroll-snap-type: none; }
 
 /* Ventana de cada pantalla */
 .modal { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: clamp(.75rem, 3vw, 2.5rem); }

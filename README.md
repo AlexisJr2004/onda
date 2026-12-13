@@ -48,8 +48,8 @@ Abre `index.html` con el navegador. Para verla tal como se publica, sírvela des
 6. **02 · Producto:** funciones y especificaciones.
 7. **03 · Diseño:** carrusel de capturas en su marco de teléfono. La del centro se ve recta; al tocarla se abre una ventana con sus puntos explicados.
    - No tiene fin: lleva copias a cada lado y, al detenerse en una, salta sin que se note a la original.
-   - Pasa solo a la siguiente cada 5 segundos; el punto activo se va llenando mientras tanto.
-   - Se detiene con el ratón encima, al tocarlo o usarlo con teclado, con la ventana abierta o fuera de pantalla. El botón de pausa lo para del todo; con «reducir movimiento» empieza en pausa.
+   - Se desliza solo y sin parar, a una pantalla cada 5 segundos aproximadamente.
+   - Se detiene con el ratón encima, al tocarlo o usarlo con teclado, con la ventana abierta o fuera de pantalla; al detenerse, la pantalla más cercana queda centrada. El botón de pausa lo para del todo; con «reducir movimiento» empieza en pausa.
 8. **04 · Privacidad.**
 9. **Descargar:** botón, pasos y pie.
 

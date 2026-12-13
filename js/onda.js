@@ -543,7 +543,7 @@
    * Tocar la del centro abre su ventana; tocar otra la trae al centro.
    * ===================================================================== */
   const carrusel = $('#carrusel'), pistaC = $('#carruselPista'), elementos = $$('.carrusel-item', pistaC), puntosC = $('#carruselPuntos');
-  const N = elementos.length, C = Math.min(5, N), ESPERA = 5000, modalC = $('#modal'), botonPausa = $('#carruselPausa');
+  const N = elementos.length, C = Math.min(5, N), VELOCIDAD = .2, modalC = $('#modal'), botonPausa = $('#carruselPausa');
   // Sin fin: unas copias a cada lado; al terminar de moverse, salta sin que se note a la pantalla original.
   const copia = (el) => { const c = el.cloneNode(true); c.classList.add('copia'); c.setAttribute('aria-hidden', 'true'); $('.carrusel-boton', c).tabIndex = -1; return c; };
   elementos.slice(N - C).forEach((el) => pistaC.insertBefore(copia(el), elementos[0]));
@@ -552,7 +552,7 @@
   puntosC.innerHTML = elementos.map((el) => `<button type="button" role="tab" aria-selected="false" aria-label="${esc(el.dataset.titulo)}"></button>`).join('');
   const puntosCarrusel = $$('button', puntosC);
   let centro = -1, actual = -1, idC = 0, tiron = null, tocandoC = false;
-  let restante = ESPERA, desde = 0, reloj = 0, enVistaC = false, encima = false, dentroC = false, pausadoC = quieto;
+  let enMarcha = false, idMov = 0, tPrev = 0, posicion = 0, enVistaC = false, encima = false, dentroC = false, pausadoC = quieto;
   const dPrev = [], aPrev = [];
   function pintarCarrusel() {
     idC = 0;
@@ -569,7 +569,7 @@
     centro = mejor;
     todos.forEach((el, i) => el.classList.toggle('centro', i === centro));
     const k = real(centro);
-    if (k !== actual) { actual = k; puntosCarrusel.forEach((p, i) => p.setAttribute('aria-selected', String(i === k))); reiniciarAuto(); }
+    if (k !== actual) { actual = k; puntosCarrusel.forEach((p, i) => p.setAttribute('aria-selected', String(i === k))); }
   }
   const pedirCarrusel = () => { if (!idC) idC = requestAnimationFrame(pintarCarrusel); };
   function irA(i, suave = true) {
@@ -579,7 +579,7 @@
   // Si quedó en una copia, pasa a la original de la misma pantalla (se ven idénticas).
   function asentar() {
     clearTimeout(asentar.t);
-    if (tiron || tocandoC) return;
+    if (tiron || tocandoC || enMarcha) return;
     pintarCarrusel();
     if (centro >= C && centro < C + N) return;
     const salto = todos[C + real(centro)].offsetLeft - todos[centro].offsetLeft;
@@ -592,22 +592,46 @@
   if ('onscrollend' in pistaC) pistaC.addEventListener('scrollend', asentar);
   addEventListener('resize', pedirCarrusel);
 
-  // Pasa sola a la siguiente cada 5 s; se detiene mientras el ratón está encima, se toca, se usa con teclado, la ventana está abierta o no se ve.
+  // Se desliza sin parar (una pantalla cada 5 s, en movimiento continuo); se detiene con el ratón encima, al tocarlo,
+  // al usarlo con teclado, con la ventana abierta o cuando no se ve. Al detenerse, la pantalla más cercana queda en el centro.
   function correAuto() { return enVistaC && !encima && !dentroC && !tocandoC && !tiron && modalC.hidden && !document.hidden && !pausadoC; }
+  const posDe = (k) => todos[k].offsetLeft - (pistaC.clientWidth - todos[k].offsetWidth) / 2;
+  function mover(t) {
+    idMov = 0;
+    if (!enMarcha) return;
+    const dt = tPrev ? Math.min(64, t - tPrev) : 0; tPrev = t;
+    const inicio = posDe(C), fin = posDe(C + N);
+    posicion += (posDe(C + 1) - inicio) * VELOCIDAD * dt / 1000;
+    // Al llegar a las copias del final, vuelve a las originales: se ven idénticas, así que no se nota.
+    if (posicion >= fin) {
+      posicion -= fin - inicio;
+      pistaC.classList.add('saltando');
+      requestAnimationFrame(() => requestAnimationFrame(() => pistaC.classList.remove('saltando')));
+    }
+    pistaC.scrollLeft = posicion;
+    idMov = requestAnimationFrame(mover);
+  }
   function programarAuto() {
     const corre = correAuto();
-    if (corre && !reloj) { desde = performance.now(); reloj = setTimeout(avanzarAuto, restante); }
-    else if (!corre && reloj) { clearTimeout(reloj); reloj = 0; restante = Math.max(0, restante - (performance.now() - desde)); }
     carrusel.classList.toggle('en-pausa', !corre);
-    carrusel.classList.toggle('sin-auto', pausadoC);
+    if (corre === enMarcha) return;
+    enMarcha = corre;
+    if (corre) {
+      clearTimeout(asentar.t);
+      pistaC.classList.add('auto-mueve');
+      posicion = pistaC.scrollLeft; tPrev = 0;
+      if (!idMov) idMov = requestAnimationFrame(mover);
+    } else {
+      cancelAnimationFrame(idMov); idMov = 0;
+      pistaC.classList.remove('auto-mueve');
+      if (!tiron && !tocandoC) { pintarCarrusel(); irA(centro); }
+    }
   }
-  function avanzarAuto() { reloj = 0; restante = ESPERA; irA(centro + 1); programarAuto(); }
-  function reiniciarAuto() { clearTimeout(reloj); reloj = 0; restante = ESPERA; programarAuto(); }
   function ponerPausa(p) {
     pausadoC = p;
     botonPausa.setAttribute('aria-pressed', String(p));
-    botonPausa.setAttribute('aria-label', p ? 'Reanudar el paso automático' : 'Pausar el paso automático');
-    reiniciarAuto();
+    botonPausa.setAttribute('aria-label', p ? 'Reanudar el movimiento' : 'Pausar el movimiento');
+    programarAuto();
   }
   botonPausa.addEventListener('click', () => ponerPausa(!pausadoC));
   ponerPausa(pausadoC);

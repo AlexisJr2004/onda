@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <!-- Onda's launcher icon (Océano): the middle 72 of the 108 dp adaptive layers, as the launcher shows them. -->
+  <defs>
+    <linearGradient id="o" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00C6FF"/><stop offset="1" stop-color="#1F3BFF"/></linearGradient>
+  </defs>
+  <rect x="18" y="18" width="72" height="72" rx="20" fill="url(#o)"/>
+  <g fill="none" stroke="#fff" stroke-width="7.6" stroke-linecap="round">
+    <path d="M55 32v34"/><path d="M55 32c8.5 0 17.5 8.5 17.5 18.5"/><circle cx="45.3" cy="65.6" r="9.9"/>
+  </g>
+</svg>

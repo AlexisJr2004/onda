@@ -44,7 +44,7 @@ Abre `index.html` con el navegador. Para verla tal como se publica, sírvela des
    - el tema, que cambia la página;
    - los cuatro estilos de Ahora suena;
    - el resto de opciones de Apariencia.
-5. **Todas las novedades:** las de Configuración → Novedades (217), agrupadas por tema, con buscador y filtros. Las del reloj Wear OS no se incluyen.
+5. **Todas las novedades:** las de Configuración → Novedades (217), agrupadas por tema, con buscador y filtros. Al principio se ven tres por grupo, con la descripción en dos líneas; «Ver N más» abre el grupo completo. Las del reloj Wear OS no se incluyen.
 6. **02 · Producto:** funciones y especificaciones.
 7. **03 · Diseño:** carrusel de capturas en su marco de teléfono. La del centro se ve recta; al tocarla se abre una ventana con sus puntos explicados.
    - No tiene fin: lleva copias a cada lado y, al detenerse en una, salta sin que se note a la original.

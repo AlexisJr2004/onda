@@ -473,7 +473,7 @@
   filtros.innerHTML = `<button type="button" class="chip" role="tab" aria-selected="true" data-cat="todas">Todas<small>${NOV.items.length}</small></button>` +
     NOV.cats.map(([id, n]) => `<button type="button" class="chip" role="tab" aria-selected="false" data-cat="${id}">${esc(n)}<small>${cuenta(id)}</small></button>`).join('');
   let catActiva = 'todas', todas = false, abiertos = new Set();
-  const POR_GRUPO = 4;
+  const POR_GRUPO = 3;
   const normal = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   function resaltar(t, q) {
     if (!q) return esc(t);
@@ -496,7 +496,7 @@
       if (!delGrupo.length) return;
       const abierto = completo || abiertos.has(id);
       const vistos = abierto ? delGrupo : delGrupo.slice(0, POR_GRUPO);
-      html += `<div class="bloque-novedad"><p class="grupo-titulo">${esc(nombre)}<span>${delGrupo.length}</span></p><ul class="lista-ios">${vistos.map((it, k) => fila(it, q, k)).join('')}` +
+      html += `<div class="bloque-novedad${abierto ? '' : ' resumida'}"><p class="grupo-titulo">${esc(nombre)}<span>${delGrupo.length}</span></p><ul class="lista-ios">${vistos.map((it, k) => fila(it, q, k)).join('')}` +
         (vistos.length < delGrupo.length ? `<li class="sin-fila"><button type="button" class="ver-mas-grupo" data-abrir="${id}">Ver ${delGrupo.length - vistos.length} más</button></li>` : '') + '</ul></div>';
     });
     lista.innerHTML = html || '<p class="sin-resultados">No hay novedades con esas palabras.</p>';
